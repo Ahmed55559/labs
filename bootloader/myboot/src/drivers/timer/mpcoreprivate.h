@@ -1,0 +1,43 @@
+#ifndef MPCORE_PRIVATE_H
+#define MPCORE_PRIVATE_H
+
+
+#define PRIVATE_TIMER_LOAD_OFFSET       0x00U
+#define PRIVATE_TIMER_COUNTER_OFFSET    0x04U
+
+#define PRIVATE_TIMER_CONTROL_OFFSET    0x08U
+#define PRIVATE_TIMER_CTRL_ENABLE       (1U << 0)
+#define PRIVATE_TIMER_CTRL_AUTO_RELOAD  (1U << 1)
+#define PRIVATE_TIMER_CTRL_IRQ_ENABLE   (1U << 2)
+#define PRIVATE_TIMER_CTRL_PRESCALER_SHIFT  8U
+#define PRIVATE_TIMER_CTRL_PRESCALER_MASK  (0xFFU << 8)
+
+#define PRIVATE_TIMER_INT_STATUS_OFFSET 0x0CU
+#define PRIVATE_TIMER_INT_EVENT_FLAG (1U << 0)
+
+/* Watchdog (will be implemented later...) */
+#define PRIVATE_WATCHDOG_LOAD_OFFSET       0x20U
+#define PRIVATE_WATCHDOG_COUNTER_OFFSET    0x24U
+
+#define PRIVATE_WATCHDOG_CONTROL_OFFSET    0x28U
+#define PRIVATE_WATCHDOG_CTRL_ENABLE       (1U << 0)
+#define PRIVATE_WATCHDOG_CTRL_AUTO_RELOAD  (1U << 1)
+#define PRIVATE_WATCHDOG_CTRL_IRQ_ENABLE   (1U << 2)
+#define PRIVATE_WATCHDOG_CTRL_MODE         (1U << 3)
+#define PRIVATE_WATCHDOG_CTRL_PRESCALER_SHIFT  8U
+#define PRIVATE_WATCHDOG_CTRL_PRESCALER_MASK  (0xFFU << 8)
+
+#define PRIVATE_WATCHDOG_INT_STATUS_OFFSET 0x2CU
+#define PRIVATE_WATCHDOG_RESET_STATUS_OFFSET 0x30U
+#define PRIVATE_WATCHDOG_DISABLE_OFFSET 0x34U
+
+
+#include <stdint.h>
+
+int timer_init(const uint32_t base,uint32_t peripheral_clock_hz);
+int timer_start(uint32_t interval);
+uint64_t timer_get_counter(void);
+
+// void timer_delay_us(uint32_t us);
+
+#endif
